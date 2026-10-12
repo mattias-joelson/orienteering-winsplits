@@ -1,2 +1,2 @@
-# orienteering
-Orienteering analysis (trying to make sense of different stats).
+# orienteering-winsplits
+Orienteering analysis of data from Winsplits.
