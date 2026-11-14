@@ -2,9 +2,12 @@ package org.joelson.orienteering.winsplits.controller;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.joelson.orienteering.winsplits.dto.ClassDTO;
 import org.joelson.orienteering.winsplits.dto.EventDTO;
+import org.joelson.orienteering.winsplits.service.WinsplitsClassesService;
 import org.joelson.orienteering.winsplits.service.WinsplitsEventsService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -15,8 +18,15 @@ public class WinsplitsController {
 
   private final WinsplitsEventsService eventsService;
 
+  private final WinsplitsClassesService classesService;
+
   @GetMapping(path = "/events")
   public List<EventDTO> getEvents() {
     return eventsService.getEvents();
+  }
+
+  @GetMapping(path = "/events/{databaseId}")
+  public List<ClassDTO> getClasses(@PathVariable int databaseId) {
+    return classesService.getClasses(databaseId);
   }
 }
