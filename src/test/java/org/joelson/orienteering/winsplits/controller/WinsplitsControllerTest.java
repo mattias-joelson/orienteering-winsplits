@@ -13,6 +13,7 @@ import org.joelson.orienteering.winsplits.dto.ClassDTO;
 import org.joelson.orienteering.winsplits.dto.EventDTO;
 import org.joelson.orienteering.winsplits.service.WinsplitsClassesService;
 import org.joelson.orienteering.winsplits.service.WinsplitsEventsService;
+import org.joelson.orienteering.winsplits.service.WinsplitsTableService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -28,6 +29,8 @@ class WinsplitsControllerTest {
   @MockitoBean private WinsplitsEventsService eventsService;
 
   @MockitoBean private WinsplitsClassesService classesService;
+
+  @MockitoBean private WinsplitsTableService tableService;
 
   @Test
   void getEventsReturnsOkAndJsonList() throws Exception {
