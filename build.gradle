@@ -19,19 +19,28 @@ repositories {
     mavenCentral()
 }
 
+configurations {
+    mockitoAgent
+}
+
 dependencies {
     implementation "org.springframework.boot:spring-boot-starter-actuator"
     implementation "org.springframework.boot:spring-boot-starter-webmvc"
+    implementation "org.jsoup:jsoup:${jsoupGradleVersion}"
     compileOnly "org.projectlombok:lombok:${lombokGradleVersion}"
     annotationProcessor "org.projectlombok:lombok:${lombokGradleVersion}"
     developmentOnly "org.springframework.boot:spring-boot-devtools"
     testImplementation "org.springframework.boot:spring-boot-starter-actuator-test"
     testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+    mockitoAgent("org.mockito:mockito-core") {
+        transitive = false
+    }
 }
 
 tasks.named("test") {
     useJUnitPlatform()
+    jvmArgs("-javaagent:${configurations.mockitoAgent.asPath}")
     finalizedBy tasks.named("jacocoTestReport")
 }
 
