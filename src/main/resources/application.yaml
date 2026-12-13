@@ -2,6 +2,20 @@ spring:
   application:
     name: orienteering-winsplits
 
+  jpa:
+    hibernate:
+#      ddl-auto: create-drop
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format-sql: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/owinsplits-db
+    username: owinsplits-db-user
+    password: owinsplits-db-user-pass
+
 server:
   port: 8090
 
