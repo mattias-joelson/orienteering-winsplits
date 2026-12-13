@@ -4,3 +4,13 @@ spring:
 
 server:
   port: 8090
+
+winsplits:
+  default:
+    url: https://obasen.orientering.se/winsplits/online/sv/default.asp
+  events:
+    url: https://obasen.orientering.se/winsplits/online/sv/events.asp
+  classes:
+    url: https://obasen.orientering.se/winsplits/online/sv/classes.asp
+  table:
+    url: https://obasen.orientering.se/winsplits/online/sv/table.asp
