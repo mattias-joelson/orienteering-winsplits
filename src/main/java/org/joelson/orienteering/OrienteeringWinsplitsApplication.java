@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class OrienteeringWinsplitsApplication {
 
-    static void main(String[] args) {
-        SpringApplication.run(OrienteeringWinsplitsApplication.class, args);
-    }
+  static void main(String[] args) {
+    SpringApplication.run(OrienteeringWinsplitsApplication.class, args);
+  }
 }

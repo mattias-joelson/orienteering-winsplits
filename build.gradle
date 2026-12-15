@@ -1,7 +1,9 @@
 plugins {
     id "java"
+    id "jacoco"
     id "org.springframework.boot" version "${springBootGradleVersion}"
     id "io.spring.dependency-management" version "${dependencyManagementGradleVersion}"
+    id "com.diffplug.spotless" version "${spotlessVersion}"
 }
 
 group = 'org.joelson.orienteering-winsplits'
@@ -28,4 +30,23 @@ dependencies {
 
 tasks.named("test") {
     useJUnitPlatform()
+    finalizedBy tasks.named("jacocoTestReport")
+}
+
+spotless {
+    java {
+        target 'src/*/java/**/*.java'
+        removeUnusedImports()
+        googleJavaFormat()
+    }
+}
+
+test.dependsOn spotlessCheck
+
+jacocoTestReport {
+    executionData tasks.withType(Test)
+    reports {
+        xml.required = true
+        html.required = true
+    }
 }
